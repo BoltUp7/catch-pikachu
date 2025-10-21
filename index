@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catch Pikachu!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #f7e85c;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #game {
+      position: relative;
+      width: 100vw;
+      height: 80vh;
+      background: url('https://wallpapercave.com/wp/wp2754113.jpg') no-repeat center;
+      background-size: cover;
+      border-top: 3px solid #333;
+      border-bottom: 3px solid #333;
+      overflow: hidden;
+    }
+
+    #pikachu {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      cursor: pointer;
+      transition: top 0.2s, left 0.2s;
+    }
+
+    #scoreboard {
+      font-size: 24px;
+      margin: 10px;
+    }
+
+    #start-btn {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #start-btn:hover {
+      background-color: #ffaa00;
+    }
+
+    /* Custom Pokéball cursor during game */
+    .pokeball-cursor {
+      cursor: url('https://icons.iconarchive.com/icons/hektakun/pokemon/48/Pokeball-icon.png'), auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Catch Pikachu!</h1>
+  <div id="scoreboard">Time: <span id="time">10</span> | Score: <span id="score">0</span></div>
+  <button id="start-btn">Start Game</button>
+
+  <div id="game">
+    <img id="pikachu" src="https://pngimg.com/uploads/pokemon/pokemon_PNG89.png" alt="Pikachu" style="display:none;">
+  </div>
+
+  <script>
+    const pikachu = document.getElementById('pikachu');
+    const game = document.getElementById('game');
+    const scoreEl = document.getElementById('score');
+    const timeEl = document.getElementById('time');
+    const startBtn = document.getElementById('start-btn');
+
+    let score = 0;
+    let timeLeft = 10;
+    let gameInterval;
+
+    function randomPosition() {
+      const gameRect = game.getBoundingClientRect();
+      const x = Math.random() * (gameRect.width - 80);
+      const y = Math.random() * (gameRect.height - 80);
+      pikachu.style.left = `${x}px`;
+      pikachu.style.top = `${y}px`;
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 10;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      pikachu.style.display = 'block';
+      startBtn.style.display = 'none';
+
+      game.classList.add('pokeball-cursor');
+      randomPosition();
+
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function endGame() {
+      clearInterval(gameInterval);
+      pikachu.style.display = 'none';
+      game.classList.remove('pokeball-cursor');
+      alert(`Time's up! You caught Pikachu ${score} times!`);
+      startBtn.style.display = 'inline-block';
+    }
+
+    pikachu.addEventListener('click', () => {
+      score++;
+      scoreEl.textContent = score;
+      randomPosition();
+    });
+
+    startBtn.addEventListener('click', startGame);
+  </script>
+
+</body>
+</html>
